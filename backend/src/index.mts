@@ -1,7 +1,7 @@
 import express, { json } from "express";
-import { config } from "../node_modules/dotenv/lib/main";
 import { productRouter } from "./routes/productRouter.mjs";
 import mongoose from "mongoose";
+import { config } from "dotenv";
 
 config();
 
