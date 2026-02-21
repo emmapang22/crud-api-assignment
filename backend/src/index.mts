@@ -1,0 +1,33 @@
+import express, { json } from "express";
+import { config } from "../node_modules/dotenv/lib/main";
+import { productRouter } from "./routes/productRouter.mjs";
+import mongoose from "mongoose";
+
+config();
+
+const PORT = process.env.PORT || 3000;
+const MONGO_URL = process.env.MONGO_URI || "";
+
+if (MONGO_URL === "") {
+  throw Error("No valid mongo url is in .env");
+}
+
+const app = express();
+
+app.use(json());
+
+app.use("/products", productRouter);
+
+app.listen(PORT, async (error) => {
+  if (error) {
+    console.error("An error has occurred:", error);
+  }
+
+  try {
+    await mongoose.connect(MONGO_URL);
+  } catch (error) {
+    console.error(error);
+  }
+
+  console.log("API is running on port:" + PORT);
+});
