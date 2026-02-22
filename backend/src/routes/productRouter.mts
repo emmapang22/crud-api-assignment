@@ -2,9 +2,9 @@ import express from "express";
 import { ProductDTO } from "../models/ProductDTO.mjs";
 import {
   createProduct,
+  deleteProduct,
   getProducts,
 } from "../controllers/productController.mjs";
-import { PostProductType } from "../models/PostProductType.mjs";
 
 export const productRouter = express.Router();
 
@@ -23,7 +23,9 @@ productRouter.post("/", async (req, res) => {
   try {
     const { name, price, image, category } = req.body;
 
-    const product: PostProductType = { name, price, image, category };
+    const id = Date.now();
+
+    const product: ProductDTO = { id, name, price, image, category };
 
     if (name && price && image && category) {
       const newProduct: ProductDTO = await createProduct(product);
@@ -38,5 +40,22 @@ productRouter.post("/", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
+  }
+});
+
+productRouter.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const success = await deleteProduct(id);
+
+    if (success) {
+      res.status(204).json();
+    } else {
+      res.status(400).json({ message: "Cannot find product with id: " + id });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
   }
 });

@@ -1,4 +1,3 @@
-import { PostProductType } from "../models/PostProductType.mjs";
 import { ProductDTO } from "../models/ProductDTO.mjs";
 import { Product } from "../models/ProductSchema.mjs";
 
@@ -14,12 +13,13 @@ export const getProducts = async () => {
       category: productsFromDb.category,
     } satisfies ProductDTO;
   });
+
   return dtos;
 };
 
-export const createProduct = async (product: PostProductType) => {
+export const createProduct = async (product: ProductDTO) => {
   const newProduct = {
-    id: Date.now(),
+    id: product.id,
     name: product.name,
     price: product.price,
     image: product.image,
@@ -35,4 +35,14 @@ export const createProduct = async (product: PostProductType) => {
     image: createdProduct.image,
     category: createdProduct.category,
   } satisfies ProductDTO;
+};
+
+export const deleteProduct = async (id: string) => {
+  const deletedProduct = await Product.findOneAndDelete({ id: +id });
+
+  if (deletedProduct) {
+    return true;
+  }
+
+  return false;
 };
