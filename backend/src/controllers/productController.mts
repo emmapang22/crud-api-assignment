@@ -1,3 +1,4 @@
+import { PostProductType } from "../models/PostProductType.mjs";
 import { ProductDTO } from "../models/ProductDTO.mjs";
 import { Product } from "../models/ProductSchema.mjs";
 
@@ -14,4 +15,24 @@ export const getProducts = async () => {
     } satisfies ProductDTO;
   });
   return dtos;
+};
+
+export const createProduct = async (product: PostProductType) => {
+  const newProduct = {
+    id: Date.now(),
+    name: product.name,
+    price: product.price,
+    image: product.image,
+    category: product.category,
+  };
+
+  const createdProduct = await Product.create(newProduct);
+
+  return {
+    id: createdProduct.id,
+    name: createdProduct.name,
+    price: createdProduct.price,
+    image: createdProduct.image,
+    category: createdProduct.category,
+  } satisfies ProductDTO;
 };
