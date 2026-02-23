@@ -17,6 +17,10 @@ export const getProducts = async () => {
   return dtos;
 };
 
+export const getProduct = async (id: string) => {
+  return await Product.findOne({ id: +id });
+};
+
 export const createProduct = async (product: ProductDTO) => {
   const newProduct = {
     id: product.id,

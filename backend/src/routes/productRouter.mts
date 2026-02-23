@@ -3,6 +3,7 @@ import { ProductDTO } from "../models/ProductDTO.mjs";
 import {
   createProduct,
   deleteProduct,
+  getProduct,
   getProducts,
   updateProduct,
 } from "../controllers/productController.mjs";
@@ -17,6 +18,23 @@ productRouter.get("/", async (_, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: error });
+  }
+});
+
+productRouter.get("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const foundProduct = await getProduct(id);
+
+    if (foundProduct) {
+      res.status(200).json(foundProduct);
+    } else {
+      res.status(400).json({ message: "No product found with id: " + id });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json(error);
   }
 });
 
