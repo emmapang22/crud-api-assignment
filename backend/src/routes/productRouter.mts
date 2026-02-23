@@ -1,5 +1,5 @@
 import express from "express";
-import { ProductDTO } from "../models/ProductDTO.mjs";
+import { ProductDTO } from "../models/product/ProductDTO.mjs";
 import {
   createProduct,
   deleteProduct,

@@ -1,5 +1,5 @@
-import { ProductDTO } from "../models/ProductDTO.mjs";
-import { Product } from "../models/ProductSchema.mjs";
+import { ProductDTO } from "../models/product/ProductDTO.mjs";
+import { Product } from "../models/product/ProductSchema.mjs";
 
 export const getProducts = async () => {
   const productsFromDb = await Product.find();
