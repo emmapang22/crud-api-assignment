@@ -5,7 +5,7 @@ import { productSchema } from "../product/ProductSchema.mjs";
 const orderSchema = new Schema({
   orderId: { type: Number, required: true },
   orderPlacedDate: { type: Number, required: true },
-  customer: [customerSchema],
+  customer: { customerSchema },
   products: [productSchema],
 });
 

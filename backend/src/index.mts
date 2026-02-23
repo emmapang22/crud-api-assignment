@@ -3,6 +3,7 @@ import { productRouter } from "./routes/productRouter.mjs";
 import mongoose from "mongoose";
 import { config } from "dotenv";
 import cors from "cors";
+import { customerRouter } from "./routes/customerRouter.mjs";
 
 config();
 
@@ -20,6 +21,7 @@ app.use(json());
 app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use("/products", productRouter);
+app.use("/customers", customerRouter);
 
 app.listen(PORT, async (error) => {
   if (error) {

@@ -1,4 +1,4 @@
-export type Address = {
+export type AddressDTO = {
   street: string;
   zip: string;
   city: string;
