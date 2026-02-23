@@ -10,6 +10,10 @@ export const getCustomers = async () => {
   );
 };
 
+export const getCustomer = async (customerId: string) => {
+  return await Customer.findOne({ customerId: +customerId });
+};
+
 export const createCustomer = async (customer: CustomerDTO) => {
   const newCustomer = {
     customerId: customer.customerId,

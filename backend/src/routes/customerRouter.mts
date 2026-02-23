@@ -2,6 +2,7 @@ import express from "express";
 import { CustomerDTO } from "../models/customer/CustomerDTO.mjs";
 import {
   createCustomer,
+  getCustomer,
   getCustomers,
 } from "../controllers/customerController.mjs";
 
@@ -15,6 +16,23 @@ customerRouter.get("/", async (_, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: error });
+  }
+});
+
+customerRouter.get("/:customerId", async (req, res) => {
+  try {
+    const { customerId } = req.params;
+
+    const foundCustomer = await getCustomer(customerId);
+
+    if (customerId) {
+      res.status(200).json(foundCustomer);
+    } else {
+      res.status(400).json({ message: "No customer with id: " + customerId });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json(error);
   }
 });
 
