@@ -37,6 +37,12 @@ export const createProduct = async (product: ProductDTO) => {
   } satisfies ProductDTO;
 };
 
+export const updateProduct = async (product: ProductDTO) => {
+  await Product.findOneAndUpdate({ id: product.id }, product);
+
+  return product;
+};
+
 export const deleteProduct = async (id: string) => {
   const deletedProduct = await Product.findOneAndDelete({ id: +id });
 

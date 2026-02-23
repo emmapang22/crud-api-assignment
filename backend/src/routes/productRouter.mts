@@ -4,6 +4,7 @@ import {
   createProduct,
   deleteProduct,
   getProducts,
+  updateProduct,
 } from "../controllers/productController.mjs";
 
 export const productRouter = express.Router();
@@ -36,6 +37,31 @@ productRouter.post("/", async (req, res) => {
         message:
           "Body does not contain property name, price, image and category",
       });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json(error);
+  }
+});
+
+productRouter.put("/:productid", async (req, res) => {
+  try {
+    const { productid } = req.params;
+    const { id, name, price, image, category } = req.body;
+
+    const product: ProductDTO = { id, name, price, image, category };
+
+    if (+productid !== id) {
+      res.status(400).json({ message: "Parameter and body does not match" });
+      return;
+    }
+
+    const foundProduct = await updateProduct(product);
+
+    if (foundProduct) {
+      res.status(200).json(foundProduct);
+    } else {
+      res.status(404).json({ message: "Could not find the product" });
     }
   } catch (error) {
     console.error(error);
