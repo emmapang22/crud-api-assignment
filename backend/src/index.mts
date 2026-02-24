@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import { config } from "dotenv";
 import cors from "cors";
 import { customerRouter } from "./routes/customerRouter.mjs";
+import { orderRouter } from "./routes/orderRouter.mjs";
 
 config();
 
@@ -22,6 +23,7 @@ app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use("/products", productRouter);
 app.use("/customers", customerRouter);
+app.use("/orders", orderRouter);
 
 app.listen(PORT, async (error) => {
   if (error) {
