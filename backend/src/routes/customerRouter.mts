@@ -4,6 +4,7 @@ import {
   createCustomer,
   getCustomer,
   getCustomers,
+  updateCustomer,
 } from "../controllers/customerController.mjs";
 
 export const customerRouter = express.Router();
@@ -60,6 +61,40 @@ customerRouter.post("/", async (req, res) => {
         message:
           "Body does not contain property first name, last name, email, address, phone number",
       });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json(error);
+  }
+});
+
+customerRouter.put("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { customerId, firstName, lastName, email, address, phoneNumber } =
+      req.body;
+
+    const customer: CustomerDTO = {
+      customerId,
+      firstName,
+      lastName,
+      email,
+      address,
+      phoneNumber,
+    };
+
+    if (+id !== customerId) {
+      res.status(400).json({ message: "Parameter and body does not match" });
+      return;
+    }
+
+    const foundCustomer = await updateCustomer(customer);
+
+    if (foundCustomer) {
+      console.log(foundCustomer);
+      res.status(200).json(foundCustomer);
+    } else {
+      res.status(404).json({ message: "Could not find the customer" });
     }
   } catch (error) {
     console.error(error);

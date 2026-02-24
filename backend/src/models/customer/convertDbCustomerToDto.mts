@@ -2,7 +2,7 @@ import { InferSchemaType } from "mongoose";
 import { customerSchema } from "./CustomerSchema.mjs";
 import { CustomerDTO } from "./CustomerDTO.mjs";
 
-export type CustomerFromDb = InferSchemaType<typeof customerSchema>;
+type CustomerFromDb = InferSchemaType<typeof customerSchema>;
 
 export const convertDbCustomerToDto = (
   customer: CustomerFromDb,
@@ -12,7 +12,7 @@ export const convertDbCustomerToDto = (
     firstName: customer.firstName,
     lastName: customer.lastName,
     email: customer.email,
-    address: [],
+    address: customer.address,
     phoneNumber: customer.phoneNumber,
   } satisfies CustomerDTO;
 };

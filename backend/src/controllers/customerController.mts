@@ -28,3 +28,12 @@ export const createCustomer = async (customer: CustomerDTO) => {
 
   return convertDbCustomerToDto(createdCustomer);
 };
+
+export const updateCustomer = async (customer: CustomerDTO) => {
+  await Customer.findOneAndUpdate(
+    { customerId: customer.customerId },
+    customer,
+  );
+
+  return customer;
+};
