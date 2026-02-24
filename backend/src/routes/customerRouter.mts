@@ -2,6 +2,7 @@ import express from "express";
 import { CustomerDTO } from "../models/customer/CustomerDTO.mjs";
 import {
   createCustomer,
+  deleteCustomer,
   getCustomer,
   getCustomers,
   updateCustomer,
@@ -91,7 +92,6 @@ customerRouter.put("/:id", async (req, res) => {
     const foundCustomer = await updateCustomer(customer);
 
     if (foundCustomer) {
-      console.log(foundCustomer);
       res.status(200).json(foundCustomer);
     } else {
       res.status(404).json({ message: "Could not find the customer" });
@@ -99,5 +99,23 @@ customerRouter.put("/:id", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
+  }
+});
+
+customerRouter.delete("/:customerId", async (req, res) => {
+  try {
+    const { customerId } = req.params;
+    const success = await deleteCustomer(customerId);
+
+    if (success) {
+      res.status(204).json();
+    } else {
+      res
+        .status(400)
+        .json({ message: "Cannot find customer with id: " + customerId });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
   }
 });

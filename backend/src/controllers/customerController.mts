@@ -37,3 +37,13 @@ export const updateCustomer = async (customer: CustomerDTO) => {
 
   return customer;
 };
+
+export const deleteCustomer = async (customerId: string) => {
+  const deletedCustomer = await Customer.findOneAndDelete({
+    customerId: +customerId,
+  });
+
+  if (deletedCustomer) return true;
+
+  return false;
+};
