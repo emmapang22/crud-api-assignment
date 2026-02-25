@@ -1,5 +1,7 @@
 import { ProductDTO } from "../product/ProductDTO.mjs";
 
-export type AmountOfEachProduct = {
+export type OrderItemDTO = {
+  orderItemId: number;
+  quantity: number;
   product: ProductDTO[];
 };

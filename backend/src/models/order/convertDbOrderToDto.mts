@@ -7,8 +7,8 @@ type OrderFromDb = InferSchemaType<typeof orderSchema>;
 export const convertDbOrderToDto = (order: OrderFromDb): OrderDTO => {
   return {
     orderId: order.orderId,
-    orderPlacedDate: order.orderPlacedDate,
+    orderCreationDate: order.orderCreationDate,
     customer: order.customer,
-    products: [],
+    products: order.products,
   } satisfies OrderDTO;
 };

@@ -1,9 +1,16 @@
 import { CustomerDTO } from "../customer/CustomerDTO.mjs";
-import { Products } from "./Products.mjs";
+import { OrderItemDTO } from "../orderItem/OrderItemDTO.mjs";
 
 export type OrderDTO = {
   orderId: number;
-  orderPlacedDate: number;
+  orderCreationDate: Date;
   customer: CustomerDTO[];
-  products: Products[];
+  products: OrderItemDTO[];
+};
+
+export type OrderType = {
+  orderId: number;
+  orderCreationDate: Date;
+  customerId: string;
+  products: OrderItemDTO[];
 };
