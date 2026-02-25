@@ -1,7 +1,7 @@
 import { OrderItemDTO } from "../models/orderItem/OrderItemDTO.mjs";
 import { OrderItem } from "../models/orderItem/OrderItemSchema.mjs";
 
-export const getOrderItem = async () => {
+export const getOrderItems = async () => {
   const orderItemsFromDb = await OrderItem.find();
 
   const dtos: OrderItemDTO[] = orderItemsFromDb.map((orderItemsFromDb) => {
@@ -13,6 +13,10 @@ export const getOrderItem = async () => {
   });
 
   return dtos;
+};
+
+export const getOrderItem = async (id: string) => {
+  return await OrderItem.findOne({ orderItemId: +id });
 };
 
 export const createOrderItem = async (orderItem: OrderItemDTO) => {
