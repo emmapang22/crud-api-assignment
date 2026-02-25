@@ -1,3 +1,4 @@
+import { CustomerDTO } from "../models/customer/CustomerDTO.mjs";
 import { Customer } from "../models/customer/CustomerSchema.mjs";
 import { convertDbOrderToDto } from "../models/order/convertDbOrderToDto.mjs";
 import { OrderDTO, OrderType } from "../models/order/OrderDTO.mjs";
@@ -9,13 +10,19 @@ export const getOrders = async () => {
   return ordersFromDb.map((ordersFromDb) => convertDbOrderToDto(ordersFromDb));
 };
 
-export const createOrder = async (order: OrderType) => {
-  const customer = await Customer.findOne({ customerId: +order.customerId });
+export const getOrder = async (id: string) => {
+  return await Order.findOne({ orderId: +id });
+};
 
-  const newOrder = {
+export const createOrder = async (order: OrderType) => {
+  const customer: CustomerDTO[] = await Customer.find({
+    customerId: +order.customerId,
+  });
+
+  const newOrder: OrderDTO = {
     orderId: order.orderId,
-    orderCreationDate: order.orderCreationDate,
-    customer: [customer],
+    orderCreatedAt: order.orderCreatedAt,
+    customer: customer,
     products: order.products,
   };
 

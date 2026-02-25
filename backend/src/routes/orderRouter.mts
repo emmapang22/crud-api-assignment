@@ -1,6 +1,10 @@
 import express from "express";
 import { OrderDTO, OrderType } from "../models/order/OrderDTO.mjs";
-import { createOrder, getOrders } from "../controllers/orderController.mjs";
+import {
+  createOrder,
+  getOrder,
+  getOrders,
+} from "../controllers/orderController.mjs";
 
 export const orderRouter = express.Router();
 
@@ -9,6 +13,23 @@ orderRouter.get("/", async (_, res) => {
     const orders: OrderDTO[] = await getOrders();
 
     res.status(200).json(orders);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
+  }
+});
+
+orderRouter.get("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const foundOrder = await getOrder(id);
+
+    if (!foundOrder) {
+      res.status(400).json({ message: "No order found with id: " + id });
+    }
+
+    res.status(200).json(foundOrder);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -24,12 +45,11 @@ orderRouter.post("/:customerId", async (req, res) => {
     const orderId: number = Date.now();
 
     const time: number = new Date().getTime();
-    const orderCreationDate: Date = new Date(time);
-    // const orderCreationDate: number = Date.now();
+    const orderCreatedAt: Date = new Date(time);
 
     const order: OrderType = {
       orderId,
-      orderCreationDate,
+      orderCreatedAt,
       customerId,
       products,
     };
