@@ -55,3 +55,15 @@ export const updateOrderItem = async (orderItem: OrderType) => {
 
   return newOrderItem;
 };
+
+export const deleteOrderItem = async (id: string) => {
+  const deletedOrderItem = await OrderItem.findOneAndDelete({
+    orderItemId: +id,
+  });
+
+  if (deletedOrderItem) {
+    return true;
+  }
+
+  return false;
+};

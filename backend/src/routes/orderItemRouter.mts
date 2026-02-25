@@ -2,6 +2,7 @@ import express from "express";
 import { OrderItemDTO, OrderType } from "../models/orderItem/OrderItemDTO.mjs";
 import {
   createOrderItem,
+  deleteOrderItem,
   getOrderItem,
   getOrderItems,
   updateOrderItem,
@@ -86,6 +87,25 @@ orderItemRouter.put("/:orderItemId/:quantity/:product", async (req, res) => {
       return res.status(200).json(foundOrderItem);
     } else {
       res.status(400).json({ message: "Could not find the product" });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
+  }
+});
+
+orderItemRouter.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const success = await deleteOrderItem(id);
+
+    if (success) {
+      res.status(204).json();
+    } else {
+      res
+        .status(400)
+        .json({ message: "Cannot find the order item with id: " + id });
     }
   } catch (error) {
     console.error(error);
