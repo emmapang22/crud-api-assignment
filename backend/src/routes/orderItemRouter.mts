@@ -1,9 +1,10 @@
 import express from "express";
-import { OrderItemDTO } from "../models/orderItem/OrderItemDTO.mjs";
+import { OrderItemDTO, OrderType } from "../models/orderItem/OrderItemDTO.mjs";
 import {
   createOrderItem,
   getOrderItem,
   getOrderItems,
+  updateOrderItem,
 } from "../controllers/orderItemController.mjs";
 
 export const orderItemRouter = express.Router();
@@ -58,5 +59,36 @@ orderItemRouter.post("/", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
+  }
+});
+
+orderItemRouter.put("/:orderItemId/:quantity/:product", async (req, res) => {
+  try {
+    const { orderItemId, quantity, product } = req.params;
+
+    if (!orderItemId && !quantity && !product) {
+      res.status(400).json({
+        message:
+          "Parameter and does not include order item id, product quantity or the product id",
+      });
+      return;
+    }
+
+    const orderItem: OrderType = {
+      orderItemId,
+      quantity,
+      product,
+    };
+
+    const foundOrderItem: OrderItemDTO = await updateOrderItem(orderItem);
+
+    if (foundOrderItem) {
+      return res.status(200).json(foundOrderItem);
+    } else {
+      res.status(400).json({ message: "Could not find the product" });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
   }
 });
