@@ -1,10 +1,46 @@
+import QueryString from "qs";
 import { ProductDTO } from "../models/product/ProductDTO.mjs";
 import { Product } from "../models/product/ProductSchema.mjs";
 
-export const getProducts = async () => {
+export const getProducts = async (
+  q:
+    | string
+    | QueryString.ParsedQs
+    | (string | QueryString.ParsedQs)[]
+    | undefined,
+  sort:
+    | string
+    | QueryString.ParsedQs
+    | (string | QueryString.ParsedQs)[]
+    | undefined,
+) => {
   const productsFromDb = await Product.find();
 
-  const dtos: ProductDTO[] = productsFromDb.map((productsFromDb) => {
+  let filteredProducts = [...productsFromDb];
+
+  if (q) {
+    filteredProducts = filteredProducts.filter((p) =>
+      p.category.toLowerCase().startsWith(q as string),
+    );
+  }
+
+  if (sort) {
+    if ((sort as string) === "asc") {
+      filteredProducts.sort((a, b) => {
+        if (a.price.toString() < b.price.toString()) return -1;
+        if (b.price.toString() < a.price.toString()) return 1;
+        return 0;
+      });
+    } else if ((sort as string) === "desc") {
+      filteredProducts.sort((a, b) => {
+        if (a.price.toString() < b.price.toString()) return 1;
+        if (b.price.toString() < a.price.toString()) return -1;
+        return 0;
+      });
+    }
+  }
+
+  return filteredProducts.map((productsFromDb) => {
     return {
       id: productsFromDb.id,
       name: productsFromDb.name,
@@ -13,8 +49,6 @@ export const getProducts = async () => {
       category: productsFromDb.category,
     } satisfies ProductDTO;
   });
-
-  return dtos;
 };
 
 export const getProduct = async (id: string) => {

@@ -14,9 +14,11 @@ import {
 
 export const orderRouter = express.Router();
 
-orderRouter.get("/", async (_, res) => {
+orderRouter.get("/", async (req, res) => {
   try {
-    const orders: OrderDTO[] = await getOrders();
+    const { q, sort } = req.query;
+
+    const orders: OrderDTO[] = await getOrders(q, sort);
 
     res.status(200).json(orders);
   } catch (error) {

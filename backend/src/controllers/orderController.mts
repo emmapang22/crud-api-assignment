@@ -7,11 +7,49 @@ import {
   OrderUpdateType,
 } from "../models/order/Order.mjs";
 import { Order } from "../models/order/OrderSchema.mjs";
+import type QueryString from "qs";
 
-export const getOrders = async () => {
+export const getOrders = async (
+  q:
+    | string
+    | QueryString.ParsedQs
+    | (string | QueryString.ParsedQs)[]
+    | undefined,
+  sort:
+    | string
+    | QueryString.ParsedQs
+    | (string | QueryString.ParsedQs)[]
+    | undefined,
+) => {
   const ordersFromDb = await Order.find();
 
-  return ordersFromDb.map((ordersFromDb) => convertDbOrderToDto(ordersFromDb));
+  let filteredOrders = [...ordersFromDb];
+
+  if (q) {
+    filteredOrders = filteredOrders.filter((o) =>
+      o.orderId.toString().startsWith(q as string),
+    );
+  }
+
+  if (sort) {
+    if ((sort as string) === "asc") {
+      filteredOrders.sort((a, b) => {
+        if (a.orderId.toString() < b.orderId.toString()) return -1;
+        if (b.orderId.toString() < a.orderId.toString()) return 1;
+        return 0;
+      });
+    } else if ((sort as string) === "desc") {
+      filteredOrders.sort((a, b) => {
+        if (a.orderId.toString() < b.orderId.toString()) return 1;
+        if (b.orderId.toString() < a.orderId.toString()) return -1;
+        return 0;
+      });
+    }
+  }
+
+  return filteredOrders.map((ordersFromDb) =>
+    convertDbOrderToDto(ordersFromDb),
+  );
 };
 
 export const getOrder = async (id: string) => {

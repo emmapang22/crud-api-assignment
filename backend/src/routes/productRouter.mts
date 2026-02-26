@@ -10,9 +10,10 @@ import {
 
 export const productRouter = express.Router();
 
-productRouter.get("/", async (_, res) => {
+productRouter.get("/", async (req, res) => {
   try {
-    const products: ProductDTO[] = await getProducts();
+    const { q, sort } = req.query;
+    const products: ProductDTO[] = await getProducts(q, sort);
 
     res.status(200).json(products);
   } catch (error) {
