@@ -1,4 +1,7 @@
-import { OrderItemDTO, OrderType } from "../models/orderItem/OrderItemDTO.mjs";
+import {
+  OrderItemDTO,
+  OrderItemType,
+} from "../models/orderItem/OrderItemDTO.mjs";
 import { OrderItem } from "../models/orderItem/OrderItemSchema.mjs";
 import { ProductDTO } from "../models/product/ProductDTO.mjs";
 import { Product } from "../models/product/ProductSchema.mjs";
@@ -21,11 +24,15 @@ export const getOrderItem = async (id: string) => {
   return await OrderItem.findOne({ orderItemId: +id });
 };
 
-export const createOrderItem = async (orderItem: OrderItemDTO) => {
-  const newOrderItem = {
+export const createOrderItem = async (orderItem: OrderItemType) => {
+  const theProduct: ProductDTO[] = await Product.find({
+    id: +orderItem.product,
+  });
+
+  const newOrderItem: OrderItemDTO = {
     orderItemId: orderItem.orderItemId,
-    quantity: orderItem.quantity,
-    product: orderItem.product,
+    quantity: +orderItem.quantity,
+    product: theProduct,
   };
 
   const createdOrderItem = await OrderItem.create(newOrderItem);
@@ -33,11 +40,11 @@ export const createOrderItem = async (orderItem: OrderItemDTO) => {
   return {
     orderItemId: createdOrderItem.orderItemId,
     quantity: createdOrderItem.quantity,
-    product: orderItem.product,
+    product: theProduct,
   } satisfies OrderItemDTO;
 };
 
-export const updateOrderItem = async (orderItem: OrderType) => {
+export const updateOrderItem = async (orderItem: OrderItemType) => {
   const theProduct: ProductDTO[] = await Product.find({
     id: +orderItem.product,
   });

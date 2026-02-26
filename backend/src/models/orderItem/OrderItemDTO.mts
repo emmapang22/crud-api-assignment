@@ -6,8 +6,8 @@ export type OrderItemDTO = {
   product: ProductDTO[];
 };
 
-export type OrderType = {
-  orderItemId: string;
+export type OrderItemType = {
+  orderItemId: number;
   quantity: string;
   product: string;
 };
