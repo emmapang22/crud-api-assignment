@@ -6,6 +6,7 @@ import {
 } from "../models/order/Order.mjs";
 import {
   createOrder,
+  deleteOrder,
   getOrder,
   getOrders,
   updateOrder,
@@ -101,5 +102,23 @@ orderRouter.put("/:orderId/:customer", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
+  }
+});
+
+orderRouter.delete("/:orderId", async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const success = await deleteOrder(orderId);
+
+    if (success) {
+      res.status(204).json();
+    } else {
+      res
+        .status(400)
+        .json({ message: "Could not find the order with id: " + orderId });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
   }
 });
