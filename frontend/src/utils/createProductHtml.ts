@@ -9,19 +9,27 @@ export const createProductHtml = (products: ProductResponse[]) => {
 
   products.forEach((product) => {
     const productContainer = document.createElement("div");
+    const imageContainer = document.createElement("div");
     const image = document.createElement("img");
+    const productDetails = document.createElement("div");
     const productTitle = document.createElement("h4");
     const price = document.createElement("p");
     const category = document.createElement("p");
 
-    productContainer.id = "productContainer";
+    productContainer.className = "product-container";
+    imageContainer.className = "image-container";
     image.src = product.image;
-    console.log(product.image);
+    image.className = "product-image";
+    productDetails.className = "product-details";
     productTitle.textContent = product.name;
-    price.innerHTML = product.price;
+    price.innerHTML = `${product.price} kr`;
+    price.className = "product-price";
     category.textContent = product.category;
+    category.className = "product-category";
 
-    productContainer.append(image, productTitle, price, category);
+    productDetails.append(category, productTitle, price);
+    imageContainer.appendChild(image);
+    productContainer.append(imageContainer, productDetails);
     productSection?.appendChild(productContainer);
   });
 };
