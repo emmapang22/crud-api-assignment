@@ -70,7 +70,7 @@ orderItemRouter.put("/:orderItemId/:quantity/:product", async (req, res) => {
     if (!orderItemId && !quantity && !product) {
       res.status(400).json({
         message:
-          "Parameter and does not include order item id, product quantity or the product id",
+          "Parameter does not include order item id, product quantity or the product id",
       });
       return;
     }

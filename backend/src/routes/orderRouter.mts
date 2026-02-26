@@ -1,9 +1,14 @@
 import express from "express";
-import { OrderDTO, OrderType } from "../models/order/OrderDTO.mjs";
+import {
+  OrderDTO,
+  OrderType,
+  OrderUpdateType,
+} from "../models/order/Order.mjs";
 import {
   createOrder,
   getOrder,
   getOrders,
+  updateOrder,
 } from "../controllers/orderController.mjs";
 
 export const orderRouter = express.Router();
@@ -37,9 +42,9 @@ orderRouter.get("/:id", async (req, res) => {
 });
 
 // create a new order with an existing customer
-orderRouter.post("/:customerId", async (req, res) => {
+orderRouter.post("/:customer", async (req, res) => {
   try {
-    const { customerId } = req.params;
+    const { customer } = req.params;
     const { products } = req.body;
 
     const orderId: number = Date.now();
@@ -50,17 +55,48 @@ orderRouter.post("/:customerId", async (req, res) => {
     const order: OrderType = {
       orderId,
       orderCreatedAt,
-      customerId,
+      customer,
       products,
     };
 
-    if (customerId && products) {
+    if (customer && products) {
       const newOrder: OrderDTO = await createOrder(order);
       res.status(201).json(newOrder);
     } else {
       res.status(400).json({
         message: "Body does not contain property customer and/or products",
       });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json(error);
+  }
+});
+
+orderRouter.put("/:orderId/:customer", async (req, res) => {
+  try {
+    const { orderId, customer } = req.params;
+    const { products } = req.body;
+
+    if (!products && orderId && !customer) {
+      res.status(400).json({
+        message:
+          "Order id and customer id needs to be in the url and the product items needs to be in body",
+      });
+    }
+
+    const order: OrderUpdateType = {
+      orderId,
+      customer,
+      products,
+    };
+
+    const foundOrder: OrderDTO = await updateOrder(order);
+
+    if (foundOrder) {
+      return res.status(200).json(foundOrder);
+    } else {
+      res.status(400).json({ message: "Could not find the order" });
     }
   } catch (error) {
     console.error(error);

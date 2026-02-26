@@ -11,6 +11,12 @@ export type OrderDTO = {
 export type OrderType = {
   orderId: number;
   orderCreatedAt: Date;
-  customerId: string;
+  customer: string;
+  products: OrderItemDTO[];
+};
+
+export type OrderUpdateType = {
+  orderId: string;
+  customer: string;
   products: OrderItemDTO[];
 };
