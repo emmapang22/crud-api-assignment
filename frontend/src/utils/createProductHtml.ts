@@ -32,6 +32,7 @@ export const createProductHtml = (products: ProductResponse[]) => {
       image.onerror = null;
       image.src = "https://placehold.co/400";
     };
+
     productDetails.className = "product-details";
     productTitle.textContent = product.name;
     price.innerHTML = `${product.price} kr`;
@@ -40,6 +41,7 @@ export const createProductHtml = (products: ProductResponse[]) => {
     category.className = "product-category";
     buttonsContainer.className = "buttons-container";
     updateProductBtn.className = "update-product-btn";
+
     updateProductBtn.addEventListener("click", async () => {
       const nameInput = document.getElementById(
         "update-product-name",

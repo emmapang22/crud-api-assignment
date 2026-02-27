@@ -85,7 +85,7 @@ document
       categoryText,
     };
 
-    const success = await updateProduct(parseInt(productId), updatedProduct);
+    const success = await updateProduct(+productId, updatedProduct);
 
     if (success) {
       (
