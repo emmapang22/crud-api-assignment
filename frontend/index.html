@@ -12,7 +12,7 @@
       <form id="createProductForm">
         <h2>Skapa en produkt</h2>
 
-        <label for="product-title">Produktnamn:</label>
+        <label for="product-name">Produktnamn:</label>
         <input type="text" id="product-name" required />
 
         <label for="product-price">Pris:</label>
@@ -26,6 +26,28 @@
         </select>
 
         <button>Skapa produkt</button>
+      </form>
+
+      <form id="updateProductForm">
+        <h2>Updatera en produkt</h2>
+
+        <label for="update-product-name">Produktnamn:</label>
+        <input type="text" id="update-product-name" required />
+
+        <label for="update-product-price">Pris:</label>
+        <input type="number" id="update-product-price" min="10" required />
+
+        <label for="update-product-image">Bild:</label>
+        <input type="text" id="update-product-image" />
+
+        <label for="update-product-category">Kategori:</label>
+        <select name="" id="update-product-category" required>
+          <option value="Halsband">Halsband</option>
+          <option value="Armband">Armband</option>
+          <option value="Ring">Ring</option>
+        </select>
+
+        <button>Updatera produkt</button>
       </form>
 
       <section>

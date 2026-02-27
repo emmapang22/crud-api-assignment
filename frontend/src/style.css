@@ -96,6 +96,7 @@ select {
   background-color: #f9f9f9;
   color: #1a1a1a;
   text-align: left;
+  padding-bottom: 1rem;
 }
 
 .image-container {
@@ -111,7 +112,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 1rem 1rem;
+  padding: 1rem;
 }
 
 .product-category {
@@ -123,6 +124,33 @@ select {
 .product-price {
   font-size: 1.25rem;
   font-weight: 600;
+}
+
+.buttons-container {
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.buttons-container div {
+  padding: 0.75rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.update-product-btn {
+  border: #1a1a1a 2px solid;
+}
+
+.delete-product-btn {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.delete-product-btn:hover {
+  background-color: #c32222;
+  color: #ffffff;
 }
 
 @media (prefers-color-scheme: light) {

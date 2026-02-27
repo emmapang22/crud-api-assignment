@@ -2,6 +2,7 @@ import type { ProductResponse } from "../models/ProductResponse";
 
 export const createProductHtml = (products: ProductResponse[]) => {
   const productSection = document.getElementById("productSection");
+  const updateForm = document.getElementById("updateProductForm");
 
   if (productSection) {
     productSection.innerHTML = "";
@@ -15,6 +16,11 @@ export const createProductHtml = (products: ProductResponse[]) => {
     const productTitle = document.createElement("h4");
     const price = document.createElement("p");
     const category = document.createElement("p");
+    const buttonsContainer = document.createElement("div");
+    const updateProductBtn = document.createElement("div");
+    const updateProductText = document.createElement("p");
+    const deleteProductBtn = document.createElement("div");
+    const deleteProductText = document.createElement("p");
 
     productContainer.className = "product-container";
     imageContainer.className = "image-container";
@@ -31,10 +37,47 @@ export const createProductHtml = (products: ProductResponse[]) => {
     price.className = "product-price";
     category.textContent = product.category;
     category.className = "product-category";
+    buttonsContainer.className = "buttons-container";
+    updateProductBtn.className = "update-product-btn";
+    updateProductBtn.addEventListener("click", async () => {
+      const nameInput = document.getElementById(
+        "update-product-name",
+      ) as HTMLInputElement;
 
+      const priceInput = document.getElementById(
+        "update-product-price",
+      ) as HTMLInputElement;
+
+      const imageInput = document.getElementById(
+        "update-product-image",
+      ) as HTMLInputElement;
+
+      const categorySelect = document.getElementById(
+        "update-product-category",
+      ) as HTMLSelectElement;
+
+      if (nameInput && priceInput && categorySelect) {
+        nameInput.value = product.name;
+        priceInput.value = product.price.toString();
+        imageInput.value = product.image;
+        categorySelect.value = product.category;
+      }
+
+      if (updateForm) {
+        updateForm.setAttribute("data-product-id", product.id.toString());
+      }
+    });
+
+    updateProductText.innerHTML = "Updatera produkt";
+    deleteProductBtn.className = "delete-product-btn";
+    deleteProductText.innerHTML = "Ta bort produkt";
+
+    deleteProductBtn.appendChild(deleteProductText);
+    updateProductBtn.appendChild(updateProductText);
+    buttonsContainer.append(updateProductBtn, deleteProductBtn);
     productDetails.append(category, productTitle, price);
     imageContainer.appendChild(image);
-    productContainer.append(imageContainer, productDetails);
+    productContainer.append(imageContainer, productDetails, buttonsContainer);
     productSection?.appendChild(productContainer);
   });
 };

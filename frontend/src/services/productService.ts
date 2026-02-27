@@ -32,3 +32,21 @@ export const createProduct = async (product: Product) => {
     return;
   }
 };
+
+export const updateProduct = async (id: number, product: Product) => {
+  try {
+    const response = await axios.put(`${BASE_URL}products/${id}`, {
+      id: id,
+      name: product.productNameText,
+      price: +product.priceText,
+      image: product.image,
+      category: product.categoryText,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Could not update product: ", error);
+
+    return;
+  }
+};
