@@ -18,12 +18,14 @@ export const getProducts = async (
 
   let filteredProducts = [...productsFromDb];
 
+  // Sök produktkategori
   if (q) {
     filteredProducts = filteredProducts.filter((p) =>
       p.category.toLowerCase().startsWith(q as string),
     );
   }
 
+  // Ändra ordning utifrån pris
   if (sort) {
     if ((sort as string) === "asc") {
       filteredProducts.sort((a, b) => {
@@ -57,7 +59,7 @@ export const getProduct = async (id: string) => {
 
 export const createProduct = async (product: ProductDTO) => {
   const newProduct = {
-    id: product.id,
+    id: Date.now(),
     name: product.name,
     price: product.price,
     image: product.image,

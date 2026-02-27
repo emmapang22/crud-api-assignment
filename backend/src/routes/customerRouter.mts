@@ -40,20 +40,9 @@ customerRouter.get("/:customerId", async (req, res) => {
 
 customerRouter.post("/", async (req, res) => {
   try {
-    const { firstName, lastName, email, address, phoneNumber } = req.body;
+    const customer = req.body as CustomerDTO;
 
-    const customerId: number = Date.now();
-
-    const customer: CustomerDTO = {
-      customerId,
-      firstName,
-      lastName,
-      email,
-      address,
-      phoneNumber,
-    };
-
-    if (firstName && lastName && email && address && phoneNumber) {
+    if (customer) {
       const newCustomer: CustomerDTO = await createCustomer(customer);
 
       res.status(201).json(newCustomer);
@@ -72,19 +61,10 @@ customerRouter.post("/", async (req, res) => {
 customerRouter.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { customerId, firstName, lastName, email, address, phoneNumber } =
-      req.body;
 
-    const customer: CustomerDTO = {
-      customerId,
-      firstName,
-      lastName,
-      email,
-      address,
-      phoneNumber,
-    };
+    const customer = req.body as CustomerDTO;
 
-    if (+id !== customerId) {
+    if (+id !== customer.customerId) {
       res.status(400).json({ message: "Parameter and body does not match" });
       return;
     }

@@ -81,7 +81,7 @@ orderRouter.put("/:orderId/:customer", async (req, res) => {
     const { orderId, customer } = req.params;
     const { products } = req.body;
 
-    if (!products && orderId && !customer) {
+    if (!products && !orderId && !customer) {
       res.status(400).json({
         message:
           "Order id and customer id needs to be in the url and the product items needs to be in body",

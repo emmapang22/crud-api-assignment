@@ -16,7 +16,7 @@ export const getCustomer = async (customerId: string) => {
 
 export const createCustomer = async (customer: CustomerDTO) => {
   const newCustomer = {
-    customerId: customer.customerId,
+    customerId: Date.now(),
     firstName: customer.firstName,
     lastName: customer.lastName,
     email: customer.email,

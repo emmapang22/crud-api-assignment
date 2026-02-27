@@ -1,5 +1,5 @@
 import { CustomerDTO } from "../customer/CustomerDTO.mjs";
-import { OrderItemDTO } from "../orderItem/OrderItemDTO.mjs";
+import { OrderItemDTO } from "../orderItem/OrderItem.mjs";
 
 export type OrderDTO = {
   orderId: number;

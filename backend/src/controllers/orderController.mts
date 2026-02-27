@@ -25,12 +25,14 @@ export const getOrders = async (
 
   let filteredOrders = [...ordersFromDb];
 
+  // Sök order id
   if (q) {
     filteredOrders = filteredOrders.filter((o) =>
       o.orderId.toString().startsWith(q as string),
     );
   }
 
+  // Ändra ordning utifrån order id
   if (sort) {
     if ((sort as string) === "asc") {
       filteredOrders.sort((a, b) => {

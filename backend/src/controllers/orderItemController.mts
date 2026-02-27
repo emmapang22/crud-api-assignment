@@ -1,7 +1,4 @@
-import {
-  OrderItemDTO,
-  OrderItemType,
-} from "../models/orderItem/OrderItemDTO.mjs";
+import { OrderItemDTO, OrderItemType } from "../models/orderItem/OrderItem.mjs";
 import { OrderItem } from "../models/orderItem/OrderItemSchema.mjs";
 import { ProductDTO } from "../models/product/ProductDTO.mjs";
 import { Product } from "../models/product/ProductSchema.mjs";

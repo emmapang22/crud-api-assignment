@@ -1,8 +1,5 @@
 import express from "express";
-import {
-  OrderItemDTO,
-  OrderItemType,
-} from "../models/orderItem/OrderItemDTO.mjs";
+import { OrderItemDTO, OrderItemType } from "../models/orderItem/OrderItem.mjs";
 import {
   createOrderItem,
   deleteOrderItem,

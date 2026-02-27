@@ -41,13 +41,9 @@ productRouter.get("/:id", async (req, res) => {
 
 productRouter.post("/", async (req, res) => {
   try {
-    const { name, price, image, category } = req.body;
+    const product = req.body as ProductDTO;
 
-    const id = Date.now();
-
-    const product: ProductDTO = { id, name, price, image, category };
-
-    if (name && price && image && category) {
+    if (product) {
       const newProduct: ProductDTO = await createProduct(product);
 
       res.status(201).json(newProduct);
@@ -66,11 +62,10 @@ productRouter.post("/", async (req, res) => {
 productRouter.put("/:productid", async (req, res) => {
   try {
     const { productid } = req.params;
-    const { id, name, price, image, category } = req.body;
 
-    const product: ProductDTO = { id, name, price, image, category };
+    const product = req.body as ProductDTO;
 
-    if (+productid !== id) {
+    if (+productid !== product.id) {
       res.status(400).json({ message: "Parameter and body does not match" });
       return;
     }
