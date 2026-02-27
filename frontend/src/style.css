@@ -54,8 +54,8 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #d7b463;
-  color: #242424;
+  background-color: #1a1a1a;
+  color: #ffffff;
   cursor: pointer;
   transition: border-color 0.25s;
 }
@@ -73,13 +73,16 @@ select {
   margin-bottom: 1rem;
 }
 
-#createProductForm {
+form {
   display: flex;
   flex-direction: column;
   text-align: left;
   margin-bottom: 1rem;
-  width: 25%;
+  width: 40%;
   margin: 3rem auto;
+  background-color: #d6c9c0;
+  padding: 2rem;
+  color: #1a1a1a;
 }
 
 #all-product-heading {

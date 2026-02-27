@@ -50,3 +50,13 @@ export const updateProduct = async (id: number, product: Product) => {
     return;
   }
 };
+
+export const deleteProduct = async (id: number) => {
+  try {
+    const response = await axios.delete(`${BASE_URL}products/${id}`);
+
+    return response;
+  } catch (error) {
+    return false;
+  }
+};

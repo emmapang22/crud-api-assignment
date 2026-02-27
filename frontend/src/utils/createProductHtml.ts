@@ -1,4 +1,5 @@
 import type { ProductResponse } from "../models/ProductResponse";
+import { deleteProduct, getProducts } from "../services/productService";
 
 export const createProductHtml = (products: ProductResponse[]) => {
   const productSection = document.getElementById("productSection");
@@ -70,6 +71,19 @@ export const createProductHtml = (products: ProductResponse[]) => {
 
     updateProductText.innerHTML = "Updatera produkt";
     deleteProductBtn.className = "delete-product-btn";
+
+    deleteProductBtn.addEventListener("click", async () => {
+      const success = await deleteProduct(product.id);
+
+      if (success) {
+        const products = await getProducts();
+
+        createProductHtml(products);
+      } else {
+        console.error("Could not find and delete product");
+      }
+    });
+
     deleteProductText.innerHTML = "Ta bort produkt";
 
     deleteProductBtn.appendChild(deleteProductText);
