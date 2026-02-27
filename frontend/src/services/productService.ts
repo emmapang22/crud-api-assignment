@@ -1,16 +1,34 @@
+import axios from "axios";
 import type { ProductResponse } from "../models/ProductResponse";
-import { get } from "./serviceBase";
+import type { Product } from "../models/Product";
 
 const BASE_URL = "http://localhost:3000/";
 
 export const getProducts = async () => {
   try {
-    const response = await get<ProductResponse[]>(`${BASE_URL}products`);
+    const response = await axios.get<ProductResponse[]>(`${BASE_URL}products`);
 
-    return response;
+    return response.data;
   } catch (error) {
     console.error("Could not get data from api");
 
     return [];
+  }
+};
+
+export const createProduct = async (product: Product) => {
+  try {
+    const response = await axios.post(`${BASE_URL}products`, {
+      name: product.productNameText,
+      price: product.priceText,
+      image: product.image,
+      category: product.categoryText,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Could not create product: ", error);
+
+    return;
   }
 };

@@ -19,7 +19,12 @@ export const createProductHtml = (products: ProductResponse[]) => {
     productContainer.className = "product-container";
     imageContainer.className = "image-container";
     image.src = product.image;
+    image.alt = product.name;
     image.className = "product-image";
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = "https://placehold.co/400";
+    };
     productDetails.className = "product-details";
     productTitle.textContent = product.name;
     price.innerHTML = `${product.price} kr`;

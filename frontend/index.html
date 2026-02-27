@@ -8,11 +8,32 @@
   </head>
   <body>
     <div id="app">
+      <h1>Webshop</h1>
+      <form id="createProductForm">
+        <h2>Skapa en produkt</h2>
+
+        <label for="product-title">Produktnamn:</label>
+        <input type="text" id="product-name" required />
+
+        <label for="product-price">Pris:</label>
+        <input type="number" id="product-price" min="10" required />
+
+        <label for="product-category">Kategori:</label>
+        <select name="" id="product-category" required>
+          <option value="Halsband">Halsband</option>
+          <option value="Armband">Armband</option>
+          <option value="Ring">Ring</option>
+        </select>
+
+        <button>Skapa produkt</button>
+      </form>
+
       <section>
         <h2 id="all-product-heading">Alla produkter</h2>
         <div id="productSection"></div>
       </section>
     </div>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -54,16 +54,32 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: #d7b463;
+  color: #242424;
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: #e18e61;
 }
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+input,
+select {
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#createProductForm {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-bottom: 1rem;
+  width: 25%;
+  margin: 3rem auto;
 }
 
 #all-product-heading {
@@ -84,12 +100,11 @@ button:focus-visible {
 
 .image-container {
   width: 16rem;
-  height: auto;
 }
 
 .product-image {
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .product-details {
