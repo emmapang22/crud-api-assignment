@@ -77,7 +77,7 @@ orderItemRouter.put("/:orderItemId", async (req, res) => {
     const foundOrderItem: OrderItemDTO = await updateOrderItem(orderItem);
 
     if (!foundOrderItem) {
-      return res.status(400).json({ message: "Could not find the order item" });
+      return res.status(404).json({ message: "Could not find the order item" });
     }
 
     res.status(200).json(foundOrderItem);
@@ -95,7 +95,7 @@ orderItemRouter.delete("/:id", async (req, res) => {
 
     if (!success) {
       return res
-        .status(400)
+        .status(404)
         .json({ message: "Cannot find the order item with id: " + id });
     }
 
