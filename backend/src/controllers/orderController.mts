@@ -59,9 +59,9 @@ export const createOrder = async (
   customer: string,
   orderItems: OrderItemDTO[],
 ) => {
-  const theCustomer: CustomerDTO[] = await Customer.find({
+  const theCustomer: CustomerDTO = (await Customer.findOne({
     customerId: +customer,
-  });
+  })) as CustomerDTO;
 
   const orderId: number = Date.now();
 

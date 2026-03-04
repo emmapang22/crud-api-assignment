@@ -5,6 +5,6 @@ export type CustomerDTO = {
   firstName: string;
   lastName: string;
   email: string;
-  address: AddressDTO[];
+  address: AddressDTO;
   phoneNumber: string;
 };
