@@ -15,6 +15,11 @@ productRouter.get("/", async (req, res) => {
     const { q, sort } = req.query;
     const products: ProductDTO[] = await getProducts(q, sort);
 
+    if (!products) {
+      res.status(404).json({ message: "No product found" });
+      return;
+    }
+
     res.status(200).json(products);
   } catch (error) {
     console.log(error);
@@ -31,7 +36,8 @@ productRouter.get("/:id", async (req, res) => {
     if (foundProduct) {
       res.status(200).json(foundProduct);
     } else {
-      res.status(400).json({ message: "No product found with id: " + id });
+      res.status(404).json({ message: "No product found with id: " + id });
+      return;
     }
   } catch (error) {
     console.error(error);
@@ -52,6 +58,7 @@ productRouter.post("/", async (req, res) => {
         message:
           "Body does not contain property name, price, image and category",
       });
+      return;
     }
   } catch (error) {
     console.error(error);
@@ -74,12 +81,15 @@ productRouter.put("/:productid", async (req, res) => {
 
     if (foundProduct) {
       res.status(200).json(foundProduct);
+      return;
     } else {
       res.status(404).json({ message: "Could not find the product" });
+      return;
     }
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
+    return;
   }
 });
 
@@ -92,7 +102,7 @@ productRouter.delete("/:id", async (req, res) => {
     if (success) {
       res.status(204).json();
     } else {
-      res.status(400).json({ message: "Cannot find product with id: " + id });
+      res.status(404).json({ message: "Cannot find product with id: " + id });
     }
   } catch (error) {
     console.error(error);

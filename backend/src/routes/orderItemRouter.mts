@@ -14,6 +14,10 @@ orderItemRouter.get("/", async (_, res) => {
   try {
     const orderItems: OrderItemDTO[] = await getOrderItems();
 
+    if (!orderItems || orderItems.length === 0) {
+      res.status(404).json({ message: "No order items found" });
+    }
+
     res.status(200).json(orderItems);
   } catch (error) {
     console.log(error);
@@ -27,7 +31,7 @@ orderItemRouter.get("/:id", async (req, res) => {
 
     const foundOrderItem = await getOrderItem(id);
     if (!foundOrderItem) {
-      res.status(400).json({ message: "No order item found with id: " + id });
+      res.status(404).json({ message: "No order item found with id: " + id });
     }
 
     res.status(200).json(foundOrderItem);

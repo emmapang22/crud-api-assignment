@@ -20,6 +20,10 @@ orderRouter.get("/", async (req, res) => {
 
     const orders: OrderDTO[] = await getOrders(q, sort);
 
+    if (!orders) {
+      res.status(404).json({ message: "No orders found" });
+    }
+
     res.status(200).json(orders);
   } catch (error) {
     console.error(error);
@@ -34,7 +38,7 @@ orderRouter.get("/:id", async (req, res) => {
     const foundOrder = await getOrder(id);
 
     if (!foundOrder) {
-      res.status(400).json({ message: "No order found with id: " + id });
+      res.status(404).json({ message: "No order found with id: " + id });
     }
 
     res.status(200).json(foundOrder);
@@ -116,7 +120,7 @@ orderRouter.delete("/:orderId", async (req, res) => {
       res.status(204).json();
     } else {
       res
-        .status(400)
+        .status(404)
         .json({ message: "Could not find the order with id: " + orderId });
     }
   } catch (error) {

@@ -30,7 +30,7 @@ customerRouter.get("/:customerId", async (req, res) => {
     if (customerId) {
       res.status(200).json(foundCustomer);
     } else {
-      res.status(400).json({ message: "No customer with id: " + customerId });
+      res.status(404).json({ message: "No customer with id: " + customerId });
     }
   } catch (error) {
     console.error(error);
