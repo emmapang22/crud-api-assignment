@@ -6,15 +6,9 @@ import { ProductDTO } from "../models/product/ProductDTO.mjs";
 export const getOrderItems = async () => {
   const orderItemsFromDb = await OrderItem.find();
 
-  const dtos: OrderItemDTO[] = orderItemsFromDb.map((orderItemsFromDb) => {
-    return {
-      orderItemId: orderItemsFromDb.orderItemId,
-      quantity: orderItemsFromDb.quantity,
-      product: orderItemsFromDb.product,
-    } satisfies OrderItemDTO;
-  });
-
-  return dtos;
+  return orderItemsFromDb.map((orderItemsFromDb) =>
+    convertDbOrderItemToDto(orderItemsFromDb),
+  );
 };
 
 export const getOrderItem = async (id: string) => {
