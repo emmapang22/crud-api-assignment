@@ -1,5 +1,5 @@
 import { InferSchemaType } from "mongoose";
-import { OrderDTO } from "./Order.mjs";
+import { OrderDTO } from "./OrderDTO.mjs";
 import { orderSchema } from "./OrderSchema.mjs";
 
 type OrderFromDb = InferSchemaType<typeof orderSchema>;

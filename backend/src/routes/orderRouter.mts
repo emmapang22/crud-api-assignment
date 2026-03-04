@@ -1,5 +1,5 @@
 import express from "express";
-import { OrderDTO } from "../models/order/Order.mjs";
+import { OrderDTO } from "../models/order/OrderDTO.mjs";
 import {
   createOrder,
   deleteOrder,
@@ -48,16 +48,18 @@ orderRouter.get("/:id", async (req, res) => {
 orderRouter.post("/:customer", async (req, res) => {
   try {
     const { customer } = req.params;
-    const { products } = req.body;
+    const { orderItems } = req.body;
 
-    if (customer && products) {
-      const newOrder: OrderDTO = await createOrder(customer, products);
-      res.status(201).json(newOrder);
-    } else {
+    if (!customer && !orderItems) {
       return res.status(400).json({
-        message: "Body does not contain property customer and/or products",
+        message:
+          "Parameter does not contain customer id and/or body does contain order items",
       });
     }
+
+    const newOrder: OrderDTO = await createOrder(customer, orderItems);
+
+    res.status(201).json(newOrder);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -71,18 +73,19 @@ orderRouter.put("/:orderId", async (req, res) => {
 
     if (+orderId !== order.orderId) {
       return res.status(400).json({
-        message:
-          "Order id and customer id needs to be in the url and the product items needs to be in body",
+        message: "Order ID does not match between the parameter and body",
       });
     }
 
     const foundOrder: OrderDTO = await updateOrder(order);
 
-    if (foundOrder) {
-      return res.status(200).json(foundOrder);
-    } else {
-      res.status(404).json({ message: "Could not find the order to update" });
+    if (!foundOrder) {
+      return res
+        .status(404)
+        .json({ message: "Could not find the order to update" });
     }
+
+    res.status(200).json(foundOrder);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -94,13 +97,13 @@ orderRouter.delete("/:orderId", async (req, res) => {
     const { orderId } = req.params;
     const success = await deleteOrder(orderId);
 
-    if (success) {
-      return res.status(204).json();
-    } else {
+    if (!success) {
       return res
         .status(404)
         .json({ message: "Could not find the order with id: " + orderId });
     }
+
+    res.status(204).json();
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });

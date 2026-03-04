@@ -31,13 +31,13 @@ customerRouter.get("/:customerId", async (req, res) => {
 
     const foundCustomer = await getCustomer(customerId);
 
-    if (foundCustomer) {
-      res.status(200).json(foundCustomer);
-    } else {
+    if (!foundCustomer) {
       return res
         .status(404)
         .json({ message: "No customer with id: " + customerId });
     }
+
+    res.status(200).json(foundCustomer);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -48,16 +48,16 @@ customerRouter.post("/", async (req, res) => {
   try {
     const customer = req.body as CustomerDTO;
 
-    if (customer) {
-      const newCustomer: CustomerDTO = await createCustomer(customer);
-
-      res.status(201).json(newCustomer);
-    } else {
+    if (!customer) {
       return res.status(400).json({
         message:
           "Body does not contain property first name, last name, email, address, phone number",
       });
     }
+
+    const newCustomer: CustomerDTO = await createCustomer(customer);
+
+    res.status(201).json(newCustomer);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -78,11 +78,11 @@ customerRouter.put("/:id", async (req, res) => {
 
     const foundCustomer = await updateCustomer(customer);
 
-    if (foundCustomer) {
-      res.status(200).json(foundCustomer);
-    } else {
+    if (!foundCustomer) {
       return res.status(404).json({ message: "Could not find the customer" });
     }
+
+    res.status(200).json(foundCustomer);
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
@@ -94,13 +94,13 @@ customerRouter.delete("/:customerId", async (req, res) => {
     const { customerId } = req.params;
     const success = await deleteCustomer(customerId);
 
-    if (success) {
-      res.status(204).json();
-    } else {
+    if (!success) {
       return res
         .status(404)
         .json({ message: "Cannot find customer with id: " + customerId });
     }
+
+    res.status(204).json();
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });

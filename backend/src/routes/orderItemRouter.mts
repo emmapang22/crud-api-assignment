@@ -30,6 +30,7 @@ orderItemRouter.get("/:id", async (req, res) => {
     const { id } = req.params;
 
     const foundOrderItem = await getOrderItem(id);
+
     if (!foundOrderItem) {
       return res
         .status(404)
@@ -47,17 +48,15 @@ orderItemRouter.post("/", async (req, res) => {
   try {
     const { quantity, product } = req.body;
 
-    if (quantity && product) {
-      const newOrderItem: OrderItemDTO = await createOrderItem(
-        quantity,
-        product,
-      );
-      res.status(201).json(newOrderItem);
-    } else {
+    if (!quantity && !product) {
       return res.status(400).json({
         message: "Body does not contain property quantity and/or products",
       });
     }
+
+    const newOrderItem: OrderItemDTO = await createOrderItem(quantity, product);
+
+    res.status(201).json(newOrderItem);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -71,18 +70,17 @@ orderItemRouter.put("/:orderItemId", async (req, res) => {
 
     if (+orderItemId !== orderItem.orderItemId) {
       return res.status(400).json({
-        message:
-          "Parameter does not include order item id, product quantity or the product id",
+        message: "Order ID in the parameter and body must match",
       });
     }
 
     const foundOrderItem: OrderItemDTO = await updateOrderItem(orderItem);
 
-    if (foundOrderItem) {
-      return res.status(200).json(foundOrderItem);
-    } else {
-      return res.status(400).json({ message: "Could not find the product" });
+    if (!foundOrderItem) {
+      return res.status(400).json({ message: "Could not find the order item" });
     }
+
+    res.status(200).json(foundOrderItem);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -95,13 +93,13 @@ orderItemRouter.delete("/:id", async (req, res) => {
 
     const success = await deleteOrderItem(id);
 
-    if (success) {
-      res.status(204).json();
-    } else {
+    if (!success) {
       return res
         .status(400)
         .json({ message: "Cannot find the order item with id: " + id });
     }
+
+    res.status(204).json();
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });

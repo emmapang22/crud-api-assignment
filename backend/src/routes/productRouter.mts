@@ -32,13 +32,13 @@ productRouter.get("/:id", async (req, res) => {
 
     const foundProduct = await getProduct(id);
 
-    if (foundProduct) {
-      return res.status(200).json(foundProduct);
-    } else {
+    if (!foundProduct) {
       return res
         .status(404)
         .json({ message: "No product found with id: " + id });
     }
+
+    res.status(200).json(foundProduct);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -49,16 +49,16 @@ productRouter.post("/", async (req, res) => {
   try {
     const product = req.body as ProductDTO;
 
-    if (product) {
-      const newProduct: ProductDTO = await createProduct(product);
-
-      return res.status(201).json(newProduct);
-    } else {
+    if (!product) {
       return res.status(400).json({
         message:
           "Body does not contain property name, price, image and category",
       });
     }
+
+    const newProduct: ProductDTO = await createProduct(product);
+
+    res.status(201).json(newProduct);
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
@@ -74,16 +74,18 @@ productRouter.put("/:productid", async (req, res) => {
     if (+productid !== product.id) {
       return res
         .status(400)
-        .json({ message: "Parameter and body does not match" });
+        .json({
+          message: "Product ID in the parameter and body does not match",
+        });
     }
 
     const foundProduct = await updateProduct(product);
 
-    if (foundProduct) {
-      return res.status(200).json(foundProduct);
-    } else {
+    if (!foundProduct) {
       return res.status(404).json({ message: "Could not find the product" });
     }
+
+    res.status(200).json(foundProduct);
   } catch (error) {
     console.error(error);
     res.status(500).json(error);
@@ -96,13 +98,13 @@ productRouter.delete("/:id", async (req, res) => {
 
     const success = await deleteProduct(id);
 
-    if (success) {
-      return res.status(204).json();
-    } else {
+    if (!success) {
       return res
         .status(404)
         .json({ message: "Cannot find product with id: " + id });
     }
+
+    res.status(204).json();
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });

@@ -1,7 +1,7 @@
 import { CustomerDTO } from "../models/customer/CustomerDTO.mjs";
 import { Customer } from "../models/customer/CustomerSchema.mjs";
 import { convertDbOrderToDto } from "../models/order/convertDbOrderToDto.mjs";
-import { OrderDTO } from "../models/order/Order.mjs";
+import { OrderDTO } from "../models/order/OrderDTO.mjs";
 import { Order } from "../models/order/OrderSchema.mjs";
 import type QueryString from "qs";
 import { OrderItemDTO } from "../models/orderItem/OrderItemDTO.mjs";
