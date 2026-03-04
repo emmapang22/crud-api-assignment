@@ -10,7 +10,7 @@ export const getProducts = async () => {
 
     return response.data;
   } catch (error) {
-    console.error("Could not get data from api");
+    console.error("Could not get data from api", error);
 
     return [];
   }
@@ -57,6 +57,7 @@ export const deleteProduct = async (id: number) => {
 
     return response;
   } catch (error) {
+    console.error("Could not delete product: ", error);
     return false;
   }
 };
