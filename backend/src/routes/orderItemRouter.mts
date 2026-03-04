@@ -1,5 +1,5 @@
 import express from "express";
-import { OrderItemDTO, OrderItemType } from "../models/orderItem/OrderItem.mjs";
+import { OrderItemDTO } from "../models/orderItem/OrderItemDTO.mjs";
 import {
   createOrderItem,
   deleteOrderItem,
@@ -15,7 +15,7 @@ orderItemRouter.get("/", async (_, res) => {
     const orderItems: OrderItemDTO[] = await getOrderItems();
 
     if (!orderItems || orderItems.length === 0) {
-      res.status(404).json({ message: "No order items found" });
+      return res.status(404).json({ message: "No order items found" });
     }
 
     res.status(200).json(orderItems);
@@ -31,7 +31,9 @@ orderItemRouter.get("/:id", async (req, res) => {
 
     const foundOrderItem = await getOrderItem(id);
     if (!foundOrderItem) {
-      res.status(404).json({ message: "No order item found with id: " + id });
+      return res
+        .status(404)
+        .json({ message: "No order item found with id: " + id });
     }
 
     res.status(200).json(foundOrderItem);
@@ -41,67 +43,51 @@ orderItemRouter.get("/:id", async (req, res) => {
   }
 });
 
-orderItemRouter.post("/:quantity/:product", async (req, res) => {
+orderItemRouter.post("/", async (req, res) => {
   try {
-    const { quantity, product } = req.params;
-
-    const orderItemId = Date.now();
-
-    const orderItem: OrderItemType = {
-      orderItemId,
-      quantity,
-      product,
-    };
+    const { quantity, product } = req.body;
 
     if (quantity && product) {
-      const newOrderItem: OrderItemDTO = await createOrderItem(orderItem);
+      const newOrderItem: OrderItemDTO = await createOrderItem(
+        quantity,
+        product,
+      );
       res.status(201).json(newOrderItem);
     } else {
-      res.status(400).json({
+      return res.status(400).json({
         message: "Body does not contain property quantity and/or products",
       });
     }
   } catch (error) {
     console.error(error);
-    res.status(500).json(error);
+    res.status(500).json({ message: error });
   }
 });
 
-orderItemRouter.put(
-  "/:orderItemIdParam/:quantity/:product",
-  async (req, res) => {
-    try {
-      const { orderItemIdParam, quantity, product } = req.params;
+orderItemRouter.put("/:orderItemId", async (req, res) => {
+  try {
+    const { orderItemId } = req.params;
+    const orderItem = req.body as OrderItemDTO;
 
-      if (!orderItemIdParam && !quantity && !product) {
-        res.status(400).json({
-          message:
-            "Parameter does not include order item id, product quantity or the product id",
-        });
-        return;
-      }
-
-      const orderItemId: number = +orderItemIdParam;
-
-      const orderItem: OrderItemType = {
-        orderItemId,
-        quantity,
-        product,
-      };
-
-      const foundOrderItem: OrderItemDTO = await updateOrderItem(orderItem);
-
-      if (foundOrderItem) {
-        return res.status(200).json(foundOrderItem);
-      } else {
-        res.status(400).json({ message: "Could not find the product" });
-      }
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ message: error });
+    if (+orderItemId !== orderItem.orderItemId) {
+      return res.status(400).json({
+        message:
+          "Parameter does not include order item id, product quantity or the product id",
+      });
     }
-  },
-);
+
+    const foundOrderItem: OrderItemDTO = await updateOrderItem(orderItem);
+
+    if (foundOrderItem) {
+      return res.status(200).json(foundOrderItem);
+    } else {
+      return res.status(400).json({ message: "Could not find the product" });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error });
+  }
+});
 
 orderItemRouter.delete("/:id", async (req, res) => {
   try {
@@ -112,7 +98,7 @@ orderItemRouter.delete("/:id", async (req, res) => {
     if (success) {
       res.status(204).json();
     } else {
-      res
+      return res
         .status(400)
         .json({ message: "Cannot find the order item with id: " + id });
     }

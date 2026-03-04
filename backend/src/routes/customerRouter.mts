@@ -14,6 +14,10 @@ customerRouter.get("/", async (_, res) => {
   try {
     const customers: CustomerDTO[] = await getCustomers();
 
+    if (!customers) {
+      return res.status(404).json({ message: "No customers found" });
+    }
+
     res.status(200).json(customers);
   } catch (error) {
     console.log(error);
@@ -27,14 +31,16 @@ customerRouter.get("/:customerId", async (req, res) => {
 
     const foundCustomer = await getCustomer(customerId);
 
-    if (customerId) {
+    if (foundCustomer) {
       res.status(200).json(foundCustomer);
     } else {
-      res.status(404).json({ message: "No customer with id: " + customerId });
+      return res
+        .status(404)
+        .json({ message: "No customer with id: " + customerId });
     }
   } catch (error) {
     console.error(error);
-    res.status(500).json(error);
+    res.status(500).json({ message: error });
   }
 });
 
@@ -47,14 +53,14 @@ customerRouter.post("/", async (req, res) => {
 
       res.status(201).json(newCustomer);
     } else {
-      res.status(400).json({
+      return res.status(400).json({
         message:
           "Body does not contain property first name, last name, email, address, phone number",
       });
     }
   } catch (error) {
     console.error(error);
-    res.status(500).json(error);
+    res.status(500).json({ message: error });
   }
 });
 
@@ -65,8 +71,9 @@ customerRouter.put("/:id", async (req, res) => {
     const customer = req.body as CustomerDTO;
 
     if (+id !== customer.customerId) {
-      res.status(400).json({ message: "Parameter and body does not match" });
-      return;
+      return res
+        .status(400)
+        .json({ message: "Parameter and body does not match" });
     }
 
     const foundCustomer = await updateCustomer(customer);
@@ -74,7 +81,7 @@ customerRouter.put("/:id", async (req, res) => {
     if (foundCustomer) {
       res.status(200).json(foundCustomer);
     } else {
-      res.status(404).json({ message: "Could not find the customer" });
+      return res.status(404).json({ message: "Could not find the customer" });
     }
   } catch (error) {
     console.error(error);
@@ -90,8 +97,8 @@ customerRouter.delete("/:customerId", async (req, res) => {
     if (success) {
       res.status(204).json();
     } else {
-      res
-        .status(400)
+      return res
+        .status(404)
         .json({ message: "Cannot find customer with id: " + customerId });
     }
   } catch (error) {

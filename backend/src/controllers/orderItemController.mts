@@ -1,7 +1,7 @@
-import { OrderItemDTO, OrderItemType } from "../models/orderItem/OrderItem.mjs";
+import { convertDbOrderItemToDto } from "../models/orderItem/convertDbOrderItemToDto.mjs";
+import { OrderItemDTO } from "../models/orderItem/OrderItemDTO.mjs";
 import { OrderItem } from "../models/orderItem/OrderItemSchema.mjs";
 import { ProductDTO } from "../models/product/ProductDTO.mjs";
-import { Product } from "../models/product/ProductSchema.mjs";
 
 export const getOrderItems = async () => {
   const orderItemsFromDb = await OrderItem.find();
@@ -21,43 +21,28 @@ export const getOrderItem = async (id: string) => {
   return await OrderItem.findOne({ orderItemId: +id });
 };
 
-export const createOrderItem = async (orderItem: OrderItemType) => {
-  const theProduct: ProductDTO[] = await Product.find({
-    id: +orderItem.product,
-  });
-
+export const createOrderItem = async (
+  quantity: string,
+  product: ProductDTO[],
+) => {
   const newOrderItem: OrderItemDTO = {
-    orderItemId: orderItem.orderItemId,
-    quantity: +orderItem.quantity,
-    product: theProduct,
+    orderItemId: Date.now(),
+    quantity: +quantity,
+    product: product,
   };
 
   const createdOrderItem = await OrderItem.create(newOrderItem);
 
-  return {
-    orderItemId: createdOrderItem.orderItemId,
-    quantity: createdOrderItem.quantity,
-    product: theProduct,
-  } satisfies OrderItemDTO;
+  return convertDbOrderItemToDto(createdOrderItem);
 };
 
-export const updateOrderItem = async (orderItem: OrderItemType) => {
-  const theProduct: ProductDTO[] = await Product.find({
-    id: +orderItem.product,
-  });
-
-  const newOrderItem: OrderItemDTO = {
-    orderItemId: +orderItem.orderItemId,
-    quantity: +orderItem.quantity,
-    product: theProduct,
-  };
-
+export const updateOrderItem = async (orderItem: OrderItemDTO) => {
   await OrderItem.findOneAndUpdate(
     { orderItemId: +orderItem.orderItemId },
-    newOrderItem,
+    orderItem,
   );
 
-  return newOrderItem;
+  return orderItem;
 };
 
 export const deleteOrderItem = async (id: string) => {

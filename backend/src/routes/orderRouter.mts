@@ -1,9 +1,5 @@
 import express from "express";
-import {
-  OrderDTO,
-  OrderType,
-  OrderUpdateType,
-} from "../models/order/Order.mjs";
+import { OrderDTO } from "../models/order/Order.mjs";
 import {
   createOrder,
   deleteOrder,
@@ -20,8 +16,8 @@ orderRouter.get("/", async (req, res) => {
 
     const orders: OrderDTO[] = await getOrders(q, sort);
 
-    if (!orders) {
-      res.status(404).json({ message: "No orders found" });
+    if (!orders || orders.length === 0) {
+      return res.status(404).json({ message: "No orders found" });
     }
 
     res.status(200).json(orders);
@@ -38,7 +34,7 @@ orderRouter.get("/:id", async (req, res) => {
     const foundOrder = await getOrder(id);
 
     if (!foundOrder) {
-      res.status(404).json({ message: "No order found with id: " + id });
+      return res.status(404).json({ message: "No order found with id: " + id });
     }
 
     res.status(200).json(foundOrder);
@@ -54,60 +50,42 @@ orderRouter.post("/:customer", async (req, res) => {
     const { customer } = req.params;
     const { products } = req.body;
 
-    const orderId: number = Date.now();
-
-    const time: number = new Date().getTime();
-    const orderCreatedAt: Date = new Date(time);
-
-    const order: OrderType = {
-      orderId,
-      orderCreatedAt,
-      customer,
-      products,
-    };
-
     if (customer && products) {
-      const newOrder: OrderDTO = await createOrder(order);
+      const newOrder: OrderDTO = await createOrder(customer, products);
       res.status(201).json(newOrder);
     } else {
-      res.status(400).json({
+      return res.status(400).json({
         message: "Body does not contain property customer and/or products",
       });
     }
   } catch (error) {
     console.error(error);
-    res.status(500).json(error);
+    res.status(500).json({ message: error });
   }
 });
 
-orderRouter.put("/:orderId/:customer", async (req, res) => {
+orderRouter.put("/:orderId", async (req, res) => {
   try {
-    const { orderId, customer } = req.params;
-    const { products } = req.body;
+    const { orderId } = req.params;
+    const order = req.body as OrderDTO;
 
-    if (!products && !orderId && !customer) {
-      res.status(400).json({
+    if (+orderId !== order.orderId) {
+      return res.status(400).json({
         message:
           "Order id and customer id needs to be in the url and the product items needs to be in body",
       });
     }
-
-    const order: OrderUpdateType = {
-      orderId,
-      customer,
-      products,
-    };
 
     const foundOrder: OrderDTO = await updateOrder(order);
 
     if (foundOrder) {
       return res.status(200).json(foundOrder);
     } else {
-      res.status(400).json({ message: "Could not find the order" });
+      res.status(404).json({ message: "Could not find the order to update" });
     }
   } catch (error) {
     console.error(error);
-    res.status(500).json(error);
+    res.status(500).json({ message: error });
   }
 });
 
@@ -117,9 +95,9 @@ orderRouter.delete("/:orderId", async (req, res) => {
     const success = await deleteOrder(orderId);
 
     if (success) {
-      res.status(204).json();
+      return res.status(204).json();
     } else {
-      res
+      return res
         .status(404)
         .json({ message: "Could not find the order with id: " + orderId });
     }
