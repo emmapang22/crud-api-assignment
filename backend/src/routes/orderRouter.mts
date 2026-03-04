@@ -7,6 +7,7 @@ import {
   getOrders,
   updateOrder,
 } from "../controllers/orderController.mjs";
+import { OrderItemDTO } from "../models/orderItem/OrderItemDTO.mjs";
 
 export const orderRouter = express.Router();
 
@@ -45,19 +46,24 @@ orderRouter.get("/:id", async (req, res) => {
 });
 
 // create a new order with an existing customer
-orderRouter.post("/:customer", async (req, res) => {
+orderRouter.post("/:customerId", async (req, res) => {
   try {
-    const { customer } = req.params;
-    const { orderItems } = req.body;
+    const { customerId } = req.params;
+    const orderItems = req.body as OrderItemDTO[];
 
-    if (!customer && !orderItems) {
+    if (!customerId) {
       return res.status(400).json({
-        message:
-          "Parameter does not contain customer id and/or body does contain order items",
+        message: "Customer ID is missing in parameter",
       });
     }
 
-    const newOrder: OrderDTO = await createOrder(customer, orderItems);
+    if (!orderItems) {
+      return res
+        .status(400)
+        .json({ message: "Order items in body is missing or undefined" });
+    }
+
+    const newOrder: OrderDTO = await createOrder(customerId, orderItems);
 
     res.status(201).json(newOrder);
   } catch (error) {

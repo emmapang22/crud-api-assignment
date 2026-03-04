@@ -57,7 +57,7 @@ export const getOrder = async (id: string) => {
 
 export const createOrder = async (
   customer: string,
-  products: OrderItemDTO[],
+  orderItems: OrderItemDTO[],
 ) => {
   const theCustomer: CustomerDTO[] = await Customer.find({
     customerId: +customer,
@@ -72,7 +72,7 @@ export const createOrder = async (
     orderId: orderId,
     orderCreatedAt: orderCreatedAt,
     customer: theCustomer,
-    products: products,
+    products: orderItems,
   };
 
   const createdOrder = await Order.create(newOrder);
