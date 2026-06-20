@@ -24,7 +24,8 @@ document
       document.getElementById("product-category") as HTMLSelectElement
     ).value;
 
-    const image = "No image";
+    let image = (document.getElementById("image-url") as HTMLInputElement)
+      .value;
 
     const product: Product = {
       productNameText,
@@ -39,6 +40,7 @@ document
     (document.getElementById("product-price") as HTMLInputElement).value = "";
     (document.getElementById("product-category") as HTMLInputElement).value =
       "";
+    (document.getElementById("image-url") as HTMLInputElement).value = "";
 
     const products = await getProducts();
 
@@ -105,6 +107,12 @@ document
       ).value = "";
 
       updateForm?.removeAttribute("data-product-id");
+
+      const modal = document.getElementById("updateModal");
+      if (modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
 
       const products = await getProducts();
       createProductHtml(products);

@@ -69,6 +69,34 @@ export const createProductHtml = (products: ProductResponse[]) => {
       if (updateForm) {
         updateForm.setAttribute("data-product-id", product.id.toString());
       }
+
+      const modal = document.getElementById("updateModal");
+      if (modal) {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+
+        if (!modal.dataset.listenerAttached) {
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+              modal.classList.remove("open");
+              modal.setAttribute("aria-hidden", "true");
+              updateForm?.removeAttribute("data-product-id");
+            }
+          });
+
+          const handleKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+              modal.classList.remove("open");
+              modal.setAttribute("aria-hidden", "true");
+              updateForm?.removeAttribute("data-product-id");
+            }
+          };
+
+          window.addEventListener("keydown", handleKey);
+
+          modal.dataset.listenerAttached = "true";
+        }
+      }
     });
 
     updateProductText.innerHTML = "Updatera produkt";

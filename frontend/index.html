@@ -8,47 +8,77 @@
   </head>
   <body>
     <div id="app">
-      <h1>Webshop</h1>
+      <h1>Smyckesbutiken</h1>
       <form id="createProductForm">
-        <h2>Skapa en produkt</h2>
+        <h2>Lägg till en produkt</h2>
 
         <label for="product-name">Produktnamn:</label>
-        <input type="text" id="product-name" required />
+        <input
+          type="text"
+          id="product-name"
+          placeholder="Diamanthalsband"
+          required
+        />
 
         <label for="product-price">Pris:</label>
-        <input type="number" id="product-price" min="10" required />
+        <input
+          type="number"
+          id="product-price"
+          min="10"
+          placeholder="7500"
+          required
+        />
+
+        <label for="image-url">Bildlänk:</label>
+        <input
+          type="url"
+          id="image-url"
+          placeholder="https://image.url.com/photo-123"
+        />
 
         <label for="product-category">Kategori:</label>
         <select id="product-category" required>
           <option value="Halsband">Halsband</option>
           <option value="Armband">Armband</option>
           <option value="Ring">Ring</option>
+          <option value="Örhänge">Örhänge</option>
+          <option value="Berlock">Berlock</option>
+          <option value="Fotlänk">Fotlänk</option>
+          <option value="Brosch">Brosch</option>
+          <option value="Smyckestillbehör">Smyckestillbehör</option>
         </select>
 
         <button>Skapa produkt</button>
       </form>
 
-      <form id="updateProductForm">
-        <h2>Updatera en produkt</h2>
+      <div id="updateModal" class="modal-overlay" aria-hidden="true">
+        <form id="updateProductForm" class="modal-content">
+          <h2>Uppdatera en produkt</h2>
 
-        <label for="update-product-name">Produktnamn:</label>
-        <input type="text" id="update-product-name" required />
+          <label for="update-product-name">Produktnamn:</label>
+          <input type="text" id="update-product-name" required />
 
-        <label for="update-product-price">Pris:</label>
-        <input type="number" id="update-product-price" min="10" required />
+          <label for="update-product-price">Pris:</label>
+          <input type="number" id="update-product-price" min="10" required />
 
-        <label for="update-product-image">Bild:</label>
-        <input type="text" id="update-product-image" />
+          <label for="update-image-url">Bildlänk:</label>
+          <input type="url" id="update-image-url" />
 
-        <label for="update-product-category">Kategori:</label>
-        <select id="update-product-category" required>
-          <option value="Halsband">Halsband</option>
-          <option value="Armband">Armband</option>
-          <option value="Ring">Ring</option>
-        </select>
+          <label for="update-product-category">Kategori:</label>
+          <select id="update-product-category" required>
+            <option value="Halsband">Halsband</option>
+            <option value="Armband">Armband</option>
+            <option value="Ring">Ring</option>
+            <option value="Örhänge">Örhänge</option>
+            <option value="Berlock">Berlock</option>
+            <option value="Fotlänk">Fotlänk</option>
+            <option value="Brosch">Brosch</option>
+            <option value="Smyckestillbehör">Smyckestillbehör</option>
+          </select>
 
-        <button>Updatera produkt</button>
-      </form>
+          <button>Updatera produkt</button>
+        </form>
+      </div>
 
       <section>
         <h2 id="all-product-heading">Alla produkter</h2>
