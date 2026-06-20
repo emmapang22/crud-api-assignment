@@ -52,14 +52,14 @@ export const createProductHtml = (products: ProductResponse[]) => {
       ) as HTMLInputElement;
 
       const imageInput = document.getElementById(
-        "update-product-image",
+        "update-image-url",
       ) as HTMLInputElement;
 
       const categorySelect = document.getElementById(
         "update-product-category",
       ) as HTMLSelectElement;
 
-      if (nameInput && priceInput && categorySelect) {
+      if (nameInput && priceInput && imageInput && categorySelect) {
         nameInput.value = product.name;
         priceInput.value = product.price.toString();
         imageInput.value = product.image;
@@ -99,10 +99,14 @@ export const createProductHtml = (products: ProductResponse[]) => {
       }
     });
 
-    updateProductText.innerHTML = "Updatera produkt";
+    updateProductText.innerHTML = "Uppdatera produkt";
     deleteProductBtn.className = "delete-product-btn";
 
     deleteProductBtn.addEventListener("click", async () => {
+      if (confirm("Radera produkt") === false) {
+        return;
+      }
+
       const success = await deleteProduct(product.id);
 
       if (success) {

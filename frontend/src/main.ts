@@ -27,6 +27,10 @@ document
     let image = (document.getElementById("image-url") as HTMLInputElement)
       .value;
 
+    if (!image) {
+      image = "https://placehold.co/400";
+    }
+
     const product: Product = {
       productNameText,
       priceText,
@@ -69,11 +73,11 @@ document
     ).value;
 
     let image = (
-      document.getElementById("update-product-image") as HTMLInputElement
+      document.getElementById("update-image-url") as HTMLInputElement
     ).value;
 
-    if (image === "") {
-      image = "No image";
+    if (!image) {
+      image = "https://placehold.co/400";
     }
 
     const categoryText = (
@@ -98,9 +102,8 @@ document
         document.getElementById("update-product-price") as HTMLInputElement
       ).value = "";
 
-      (
-        document.getElementById("update-product-image") as HTMLInputElement
-      ).value = "";
+      (document.getElementById("update-image-url") as HTMLInputElement).value =
+        "";
 
       (
         document.getElementById("update-product-category") as HTMLSelectElement

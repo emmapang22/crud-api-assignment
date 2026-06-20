@@ -40,6 +40,19 @@ h1 {
   line-height: 1.1;
 }
 
+h2 {
+  font-size: 2.5em;
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: 2em;
+}
+
+h4 {
+  font-size: 1.75em;
+}
+
 #app {
   max-width: 1280px;
   margin: 0 auto;
@@ -78,11 +91,16 @@ form {
   flex-direction: column;
   text-align: left;
   margin-bottom: 1rem;
-  width: 40%;
+  width: 100%;
+  max-width: 30rem;
   margin: 3rem auto;
   background-color: #d6c9c0;
   padding: 2rem;
   color: #1a1a1a;
+}
+form h2 {
+  font-size: 2em;
+  margin-bottom: 1rem;
 }
 
 #all-product-heading {
@@ -91,8 +109,9 @@ form {
 
 #productSection {
   display: grid;
-  grid-template-columns: auto auto auto auto;
+  grid-template-columns: 1fr;
   gap: 1rem;
+  width: 100%;
 }
 
 .product-container {
@@ -100,32 +119,42 @@ form {
   color: #1a1a1a;
   text-align: left;
   padding-bottom: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-container h4 {
+  font-size: 1.25em;
 }
 
 .image-container {
-  width: 16rem;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
 }
 
 .product-image {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .product-details {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   padding: 1rem;
 }
 
 .product-category {
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: #636363;
   font-weight: 500;
 }
 
 .product-price {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 
@@ -144,6 +173,10 @@ form {
 
 .update-product-btn {
   border: #1a1a1a 2px solid;
+}
+
+.update-product-btn:hover {
+  background-color: #eacca5;
 }
 
 .delete-product-btn {
@@ -190,4 +223,22 @@ form {
   width: 100%;
   max-width: 520px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@media screen and (min-width: 600px) {
+  #productSection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 900px) {
+  #productSection {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  #productSection {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
