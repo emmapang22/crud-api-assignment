@@ -125,7 +125,7 @@ form h2 {
 }
 
 .product-container h4 {
-  font-size: 1.25em;
+  font-size: 1rem;
 }
 
 .image-container {
@@ -148,7 +148,7 @@ form h2 {
 }
 
 .product-category {
-  font-size: 1rem;
+  font-size: 0.813rem;
   color: #636363;
   font-weight: 500;
 }
